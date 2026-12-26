@@ -1,0 +1,30 @@
+<nav>
+  <a href="/medicines">Back to MedAlert</a>
+  <button type="button" id="print">Print</button>
+</nav>
+
+<h1>{{title}}</h1>
+<p>Medicines past their expiry date on {{today}}.</p>
+
+{{#if medicines}}
+  <table>
+    <thead>
+      <tr><th>Returned</th><th>Medicine</th><th>Quantity</th><th>Expiry date</th></tr>
+    </thead>
+    <tbody>
+      {{#each medicines}}
+        <tr><td><span class="box"></span></td><td>{{name}}</td><td>{{quantity}}</td><td>{{expiryDate}}</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <h2>Before you go</h2>
+  <p>Pharmacies in Bosnia and Herzegovina are not required to accept old medicines. Call first and ask:</p>
+  <ul>
+    <li>Do you accept old medicines from citizens?</li>
+    <li>Do they have to be in their original boxes?</li>
+    <li>If you do not accept them, who does?</li>
+  </ul>
+{{else}}
+  <p><strong>Nothing on your list has expired.</strong></p>
+{{/if}}

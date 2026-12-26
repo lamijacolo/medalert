@@ -1,0 +1,14 @@
+# Optional: a local PostgreSQL server for development.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: medalert
+      POSTGRES_PASSWORD: medalert
+      POSTGRES_DB: medalert
+    ports:
+      - "5432:5432"
+    volumes:
+      - medalert-db:/var/lib/postgresql/data
+volumes:
+  medalert-db:

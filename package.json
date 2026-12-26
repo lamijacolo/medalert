@@ -1,0 +1,16 @@
+{
+  "name": "medalert",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Household medicine inventory, expiry tracking and education.",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": { "concurrently": "^10.1.0" },
+  "engines": { "node": ">=22.12" }
+}

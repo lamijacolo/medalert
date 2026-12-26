@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+/* The colours come from our photos: amber glass bottles and pink blister packs. */
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', Verdana, sans-serif;
+  --font-serif: 'Young Serif', Georgia, serif;
+  --color-plum: #34122a;
+  --color-plum-light: #552043;
+  --color-berry: #a3294f;
+  --color-amber: #de9238;
+  --color-teal: #1f6b64;
+  --color-lilac: #cdb8d3;
+  --color-blush: #f6e9e6;
+  --color-ink: #2a1723;
+  --color-soft: #6b5663;
+  --color-line: #e3d5dc;
+}
+
+@layer base {
+  body { @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink; }
+  h1 { @apply font-serif text-4xl leading-tight text-balance; }
+  h2 { @apply font-serif text-2xl leading-snug text-balance; }
+  a { @apply text-berry underline underline-offset-4 hover:text-plum; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-amber; }
+}
+
+/* Only the styles that repeat on many pages. Everything else is in the components. */
+@layer components {
+  .btn { @apply inline-block cursor-pointer rounded-md border border-berry bg-berry px-5 py-2.5 font-semibold whitespace-nowrap text-white no-underline hover:border-plum hover:bg-plum hover:text-white disabled:opacity-60; }
+  .btn-amber { @apply border-amber bg-amber text-plum hover:border-white hover:bg-white hover:text-plum; }
+  .btn-plain { @apply border-lilac bg-white text-ink hover:border-plum hover:bg-white hover:text-ink; }
+  .input { @apply w-full rounded-md border border-[#9c8493] bg-white px-3 py-2.5 aria-invalid:border-berry; }
+  select.input { @apply h-[3.1rem]; }
+
+  /* Every shelf is 9.5rem high, so the board repeats if the packages need two rows. */
+  .shelf {
+    @apply grid content-start gap-x-4;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    grid-auto-rows: 9.5rem;
+    background: linear-gradient(to top, var(--color-plum) 8px, transparent 8px) 0 0 / 100% 9.5rem;
+  }
+}
