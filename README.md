@@ -1,4 +1,4 @@
-# MedAlert SARAJEVO HORDE ZLA
+# MedAlert 
 
 **Organize. Track. Learn.**
 
