@@ -1,4 +1,4 @@
-# MedAlert dd
+# MedAlert
 
 **Organize. Track. Learn.**
 
