@@ -136,3 +136,7 @@ The photos are free photos from [Unsplash](https://unsplash.com/license) by Math
 - The user enters the expiry date by hand. There is no barcode or photo scanning.
 - Passwords cannot be reset yet, because that needs an email service.
 
+
+
+
+
